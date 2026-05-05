@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jéssica Saraiva | Quiropraxista</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8722A;
+    --orange-light: #F59A5A;
+    --orange-pale: #FEF0E7;
+    --blue: #1E3A5F;
+    --blue-mid: #2D5282;
+    --blue-light: #4A7CB5;
+    --white: #FAFAF8;
+    --cream: #FDF6EE;
+    --text: #1A1A1A;
+    --text-light: #5A5A5A;
+    --border: rgba(30,58,95,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+  }
+  .reveal.from-left  { transform: translateX(-50px); }
+  .reveal.from-right { transform: translateX(50px); }
+  .reveal.scale-in   { transform: scale(0.92); }
+  .reveal.visible    { opacity: 1; transform: none; }
+
+  /* ─── HERO / SOBRE ─── */
+  #sobre {
+    min-height: 100vh;
+    background: var(--blue);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 60px 5vw;
+  }
+
+  #sobre::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 110% 50%, rgba(232,114,42,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at -10% 80%, rgba(74,124,181,.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* decorative arcs */
+  #sobre::after {
+    content: '';
+    position: absolute;
+    width: 520px; height: 520px;
+    border: 1.5px solid rgba(232,114,42,.2);
+    border-radius: 50%;
+    top: -100px; right: -60px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(232,114,42,.15);
+    border: 1px solid rgba(232,114,42,.35);
+    color: var(--orange-light);
+    font-size: 0.78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-text .eyebrow span { color: var(--orange); font-size: 1rem; }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.12;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--orange-light);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(250,250,248,.6);
+    margin-bottom: 20px;
+    letter-spacing: .03em;
+  }
+
+  .credential-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .badge {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(250,250,248,.75);
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .badge strong { color: var(--orange-light); }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(250,250,248,.72);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+
+  .cta-group { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 15px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    box-shadow: 0 8px 30px rgba(232,114,42,.4);
+  }
+  .btn-primary:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(232,114,42,.5);
+  }
+  .btn-primary svg { width:18px; height:18px; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(250,250,248,.7);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color .2s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .btn-secondary:hover { color: var(--white); border-color: var(--orange-light); }
+
+  /* ── Profile col & card ── */
+  .profile-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .profile-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 28px;
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+  }
+  .profile-img-wrap {
+    padding: 32px 32px 32px;
+  }
+  .profile-img-wrap img {
+    width: 100%;
+    border-radius: 18px;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+  }
+  .logo-standalone {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .logo-standalone img { height: 100px; object-fit: contain; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 5vw; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    color: var(--blue);
+  }
+  h2 em { font-style: italic; color: var(--orange); }
+
+  /* ─── BENEFÍCIOS ─── */
+  #beneficios { background: var(--cream); }
+
+  .benefit-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+  .benefit-header p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: box-shadow .3s, transform .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    transition: width .4s ease;
+    border-radius: 0 0 0 20px;
+  }
+  .benefit-card:hover { box-shadow: 0 16px 50px rgba(30,58,95,.1); transform: translateY(-4px); }
+  .benefit-card:hover::after { width: 100%; }
+
+  .benefit-icon {
+    width: 48px; height: 48px;
+    background: var(--orange-pale);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+  }
+  .benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .benefit-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+
+  /* ─── ESTUDO / EVIDÊNCIA ─── */
+  #evidencia {
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  #evidencia::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,114,42,.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+
+  .evidencia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    backdrop-filter: blur(6px);
+    transition: background .3s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,.1); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .stat-num.orange { color: var(--orange-light); }
+  .stat-num.blue-l { color: #8BB8E8; }
+
+  .stat-desc { color: rgba(250,250,248,.75); font-size: 0.92rem; line-height: 1.6; }
+  .stat-desc strong { color: var(--white); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+  .evidencia-text h2 { color: var(--white); margin-bottom: 20px; }
+  .evidencia-text .section-tag { color: var(--orange-light); }
+  .evidencia-text .section-tag::before { background: var(--orange-light); }
+  .evidencia-text p { color: rgba(250,250,248,.7); font-size: 1rem; line-height: 1.75; margin-bottom: 18px; }
+  .evidencia-text .source-note {
+    font-size: 0.78rem;
+    color: rgba(250,250,248,.4);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 16px;
+    font-style: italic;
+  }
+
+  /* ─── PÚBLICO ─── */
+  #publico { background: var(--white); }
+  .publico-header { text-align: center; margin-bottom: 56px; }
+  .publico-header p { color: var(--text-light); max-width: 560px; margin: 16px auto 0; font-size: 1rem; line-height: 1.7; }
+
+  .publico-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+
+  .publico-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 16px;
+    text-align: center;
+    transition: background .3s, transform .3s;
+    cursor: default;
+  }
+  .publico-item:hover { background: var(--orange-pale); transform: translateY(-3px); }
+  .publico-item .pub-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+  .publico-item span:last-child { font-size: 0.85rem; color: var(--blue); font-weight: 500; }
+
+  /* ─── ANÁLISE DE EXAMES ─── */
+  #exames {
+    background: linear-gradient(135deg, var(--orange-pale) 0%, #fff 60%);
+    position: relative;
+    overflow: hidden;
+  }
+  #exames::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: rgba(232,114,42,.08);
+    border-radius: 50%;
+  }
+
+  .exames-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .exames-img {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(30,58,95,.15);
+    position: relative;
+  }
+  .exames-img img { width: 100%; display: block; position: relative; z-index: 0; } 
+  .exames-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 24px;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,var(--orange),var(--blue)) border-box;
+    pointer-events: none;
+  }
+
+  .exames-text h2 { margin-bottom: 20px; }
+  .exames-text p { color: var(--text-light); font-size: 1rem; line-height: 1.75; margin-bottom: 16px; }
+
+  .check-list { list-style: none; margin: 24px 0 36px; display: flex; flex-direction: column; gap: 12px; }
+  .check-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .check-list li::before {
+    content: '✓';
+    width: 24px; height: 24px;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ─── DEPOIMENTOS ─── */
+  #depoimentos { background: var(--cream); }
+  .dep-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+  .dep-header p { color: var(--text-light); max-width: 360px; font-size: 1rem; line-height: 1.6; }
+
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .dep-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .dep-card:hover { transform: translateY(-5px); box-shadow: 0 20px 55px rgba(30,58,95,.12); }
+  .dep-card img { width: 100%; display: block; object-fit: cover; }
+  .dep-card .dep-meta {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dep-stars { color: var(--orange); font-size: 0.85rem; }
+  .dep-label { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ─── CONTATO / CTA ─── */
+  #contato {
+    background: var(--blue);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #contato::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 110%, rgba(232,114,42,.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .contato-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .contato-inner h2 { color: var(--white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 18px; }
+  .contato-inner p { color: rgba(250,250,248,.68); font-size: 1.05rem; line-height: 1.7; margin-bottom: 40px; }
+
+  .contact-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 42px;
+  }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(250,250,248,.8);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    transition: background .25s;
+  }
+  .contact-chip:hover { background: rgba(255,255,255,.15); }
+  .contact-chip svg { width:16px; height:16px; opacity:.7; }
+
+  .btn-cta-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 18px 44px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba(232,114,42,.45);
+    transition: background .25s, transform .2s, box-shadow .25s;
+    animation: pulse-orange 2.5s ease-in-out infinite;
+  }
+  .btn-cta-large:hover {
+    background: var(--orange-light);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(232,114,42,.55);
+    animation: none;
+  }
+
+  @keyframes pulse-orange {
+    0%,100% { box-shadow: 0 10px 40px rgba(232,114,42,.45); }
+    50%      { box-shadow: 0 10px 60px rgba(232,114,42,.7); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0F1E30;
+    padding: 30px 5vw;
+    text-align: center;
+    color: rgba(250,250,248,.3);
+    font-size: 0.8rem;
+  }
+  footer strong { color: rgba(250,250,248,.5); }
+
+  /* ─── FLOAT WHATSAPP ─── */
+  .float-wa {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 30px rgba(37,211,102,.45);
+    z-index: 999;
+    transition: transform .25s;
+    text-decoration: none;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+  .float-wa svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .profile-col { order: -1; max-width: 340px; margin: 0 auto; }
+    .hero-text { order: 1; }
+    .profile-card { max-width: 340px; }
+    .benefit-header { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .evidencia-grid { grid-template-columns: 1fr; gap: 48px; }
+    .publico-grid { grid-template-columns: repeat(3, 1fr); }
+    .exames-grid { grid-template-columns: 1fr; }
+    .dep-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .publico-grid { grid-template-columns: repeat(2, 1fr); }
+    .dep-grid { grid-template-columns: 1fr; }
+    section { padding: 70px 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── FLUTUANTE WHATSAPP ─── -->
+<a class="float-wa" href="https://api.whatsapp.com/send?phone=5513996683877" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ══════════════ SOBRE ══════════════ -->
+<section id="sobre">
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <div class="eyebrow"><span>✦</span> Quiropraxia especializada</div>
+
+      <h1>Jéssica<br><em>Saraiva</em></h1>
+      <p class="hero-subtitle">Quiropraxista · ABQ 0741</p>
+
+      <div class="credential-row reveal">
+        <span class="badge">🎓 Univ. Anhembi Morumbi</span>
+        <span class="badge">⏱ <strong>+10 anos</strong> de experiência</span>
+        <span class="badge">📍 Sala 9 · R. Rafael Costábile, 708</span>
+      </div>
+
+      <p class="hero-desc reveal">
+        Profissional graduada desde 2013, especializada no atendimento de bebês, crianças, adultos, idosos, atletas e gestantes — utilizando as diversas técnicas da quiropraxia para devolver qualidade de vida e movimento.
+      </p>
+
+      <div class="cta-group reveal">
+        <a class="btn-primary" href="https://api.whatsapp.com/send?phone=5513996683877" target="_blank">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Consulta
+        </a>
+        <a class="btn-secondary" href="#evidencia">Ver evidências científicas →</a>
+      </div>
+    </div>
+
+    <div class="profile-col reveal scale-in">
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="https://i.ibb.co/hF6Bm2GZ/perfil.png" alt="Jéssica Saraiva - Quiropraxista" loading="eager">
+        </div>
+      </div>
+      <div class="logo-standalone">
+        <img src="https://i.ibb.co/20Q9ypDR/logo.png" alt="Logo Jéssica Saraiva">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ BENEFÍCIOS ══════════════ -->
+<section id="beneficios">
+  <div class="section-inner">
+    <div class="benefit-header">
+      <div class="reveal">
+        <div class="section-tag">O que tratamos</div>
+        <h2>Cuidado que vai<br>além da <em>dor</em></h2>
+      </div>
+      <p class="reveal from-right">A quiropraxia atua no sistema musculoesquelético e nervoso, restaurando o equilíbrio do corpo e promovendo bem-estar duradouro — sem cirurgia, sem dependência de medicamentos.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🦴</div>
+        <h3>Dor na Coluna</h3>
+        <p>Tratamento eficaz para lombalgia, cervicalgia, hérnia de disco e dores posturais com ajustes precisos e seguros.</p>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.1s">
+        <div class="benefit-icon">🤕</div>
+        <h3>Cefaleia & Enxaqueca</h3>
+        <p>Alívio natural de dores de cabeça relacionadas à tensão cervical e desequilíbrios estruturais.</p>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.2s">
+        <div class="benefit-icon">🤸</div>
+        <h3>Performance Esportiva</h3>
+        <p>Prevenção de lesões, recuperação acelerada e otimização do movimento para atletas de todas as modalidades.</p>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.3s">
+        <div class="benefit-icon">🤰</div>
+        <h3>Gestantes</h3>
+        <p>Técnicas adaptadas e seguras para aliviar desconfortos durante a gravidez e preparar o corpo para o parto.</p>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.4s">
+        <div class="benefit-icon">👶</div>
+        <h3>Bebês & Crianças</h3>
+        <p>Atendimento especializado e delicado para cólicas, plagiocefalia, torcicolo e desenvolvimento saudável.</p>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.5s">
+        <div class="benefit-icon">🧓</div>
+        <h3>Terceira Idade</h3>
+        <p>Melhora da mobilidade, equilíbrio e qualidade de vida para idosos com abordagem segura e personalizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EVIDÊNCIA CIENTÍFICA ══════════════ -->
+<section id="evidencia">
+  <div class="section-inner">
+    <div class="evidencia-grid">
+      <div class="stat-block">
+        <div class="stat-card reveal from-left">
+          <div class="stat-num orange">32%</div>
+          <div class="stat-desc">
+            <strong>Redução com quiropraxia</strong>
+            Redução média na incapacidade gerada pela dor lombar com tratamento quiroprático.
+          </div>
+        </div>
+        <div class="stat-card reveal from-left" style="transition-delay:.15s">
+          <div class="stat-num blue-l">19,8%</div>
+          <div class="stat-desc">
+            <strong>Redução com anti-inflamatório</strong>
+            Resultado comparativo com uso de medicamentos segundo o mesmo estudo.
+          </div>
+        </div>
+        <div class="stat-card reveal from-left" style="transition-delay:.3s">
+          <div class="stat-num orange">+10</div>
+          <div class="stat-desc">
+            <strong>Anos de prática clínica</strong>
+            Experiência acumulada atendendo pacientes de todas as faixas etárias.
+          </div>
+        </div>
+      </div>
+
+      <div class="evidencia-text reveal from-right">
+        <div class="section-tag">Ciência por trás</div>
+        <h2>Mais eficaz<br>que o <em>remédio</em></h2>
+        <p>Ir ao quiropraxista, tomar remédio ou não fazer nada? Essas são as 3 opções para quem sente dor lombar. A maioria escolhe a pior: não fazer nada.</p>
+        <p>Um estudo publicado na <strong style="color:#fff">SPINE</strong> — uma das revistas mais importantes sobre coluna — comparou diretamente as opções. O resultado é claro: a quiropraxia supera o uso de anti-inflamatórios.</p>
+        <p>Toda queixa que demora a ser tratada tende a se tornar mais complexa. Quanto antes você cuida, mais rápido e fácil é a recuperação.</p>
+        <p class="source-note">Fonte: Revista SPINE — referência científica internacional em saúde da coluna vertebral.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PÚBLICO ══════════════ -->
+<section id="publico">
+  <div class="section-inner">
+    <div class="publico-header reveal">
+      <div class="section-tag">Para quem é</div>
+      <h2>Atendimento para <em>todos</em></h2>
+      <p>Com técnicas adaptadas para cada fase da vida, o cuidado quiroprático acompanha você do nascimento à melhor idade.</p>
+    </div>
+    <div class="publico-grid">
+      <div class="publico-item reveal"><span class="pub-icon">👶</span><span>Bebês</span></div>
+      <div class="publico-item reveal" style="transition-delay:.1s"><span class="pub-icon">🧒</span><span>Crianças</span></div>
+      <div class="publico-item reveal" style="transition-delay:.2s"><span class="pub-icon">🧑</span><span>Adultos</span></div>
+      <div class="publico-item reveal" style="transition-delay:.3s"><span class="pub-icon">🧓</span><span>Idosos</span></div>
+      <div class="publico-item reveal" style="transition-delay:.4s"><span class="pub-icon">🏃</span><span>Atletas</span></div>
+      <div class="publico-item reveal" style="transition-delay:.5s"><span class="pub-icon">🤰</span><span>Gestantes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ANÁLISE DE EXAMES ══════════════ -->
+<section id="exames">
+  <div class="section-inner">
+    <div class="exames-grid">
+      <div class="exames-img reveal scale-in">
+        <img src="https://i.ibb.co/PvxYQgKh/analiseexames.png" alt="Análise de exames de imagem">
+      </div>
+      <div class="exames-text">
+        <div class="section-tag reveal">Diagnóstico preciso</div>
+        <h2 class="reveal">Análise completa<br>dos seus <em>exames</em></h2>
+        <p class="reveal">Além do exame físico detalhado, Jéssica realiza a interpretação dos seus exames de imagem — raio-X, ressonância e tomografia — para oferecer um tratamento direcionado à sua realidade.</p>
+        <ul class="check-list reveal">
+          <li>Avaliação postural e biomecânica completa</li>
+          <li>Interpretação de raio-X e ressonância magnética</li>
+          <li>Plano de tratamento individualizado</li>
+          <li>Acompanhamento da evolução ao longo das sessões</li>
+          <li>Orientações posturais e exercícios domiciliares</li>
+        </ul>
+        <a class="btn-primary reveal" href="https://api.whatsapp.com/send?phone=5513996683877" target="_blank" style="width:fit-content; background:var(--blue)">
+          Agendar minha avaliação →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DEPOIMENTOS ══════════════ -->
+<section id="depoimentos">
+  <div class="section-inner">
+    <div class="dep-header">
+      <div class="reveal">
+        <div class="section-tag">Resultados reais</div>
+        <h2>O que dizem<br>os <em>pacientes</em></h2>
+      </div>
+      <p class="reveal from-right">Histórias de quem encontrou alívio, movimento e qualidade de vida com o tratamento quiroprático.</p>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <img src="https://i.ibb.co/21BkMcVw/dep1.png" alt="Depoimento 1">
+        <div class="dep-meta">
+          <span class="dep-stars">★★★★★</span>
+          <span class="dep-label">Paciente verificado</span>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="transition-delay:.15s">
+        <img src="https://i.ibb.co/6cDzvgpn/dep2.png" alt="Depoimento 2">
+        <div class="dep-meta">
+          <span class="dep-stars">★★★★★</span>
+          <span class="dep-label">Paciente verificado</span>
+        </div>
+      </div>
+      <div class="dep-card reveal" style="transition-delay:.3s">
+        <img src="https://i.ibb.co/CpNPmJMS/dep3.png" alt="Depoimento 3">
+        <div class="dep-meta">
+          <span class="dep-stars">★★★★★</span>
+          <span class="dep-label">Paciente verificado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTATO / CTA ══════════════ -->
+<section id="contato">
+  <div class="contato-inner">
+    <div class="section-tag reveal" style="color:var(--orange-light); justify-content:center;">
+      <span style="width:24px;height:2px;background:var(--orange-light);border-radius:2px;display:inline-block"></span>
+      Vamos começar
+    </div>
+    <h2 class="reveal">Pronto para viver<br><em>sem dor?</em></h2>
+    <p class="reveal">Agende sua consulta agora e dê o primeiro passo rumo ao bem-estar. Atendimento humanizado, técnico e personalizado para o seu caso.</p>
+
+    <div class="contact-details reveal">
+      <a class="contact-chip" href="tel:+5513996683877">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        (13) 99668-3877
+      </a>
+      <span class="contact-chip">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        R. Rafael Costábile, 708 · Sala 9
+      </span>
+    </div>
+
+    <a class="btn-cta-large reveal" href="https://api.whatsapp.com/send?phone=5513996683877" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>Jéssica Saraiva</strong> · Quiropraxista · ABQ 0741 · Univ. Anhembi Morumbi · Graduada em 2013<br>
+  <span style="margin-top:6px;display:block">R. Rafael Costábile, 708 – Sala 9 · WhatsApp: (13) 99668-3877</span>
+  <span style="margin-top:10px;display:block">Todos os direitos reservados. Desenvolvido por <a href="https://api.whatsapp.com/send?phone=5519999363069" target="_blank" style="color:inherit;text-decoration:none;font-weight:700;">Murilo Trevisan</a></span>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero elements animate on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroEls = document.querySelectorAll('#sobre .reveal');
+    heroEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+    });
+  });
+</script>
+</body>
+</html>
